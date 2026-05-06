@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../core/theme.dart';
 import '../../models/service_model.dart';
+import '../../models/time_slot_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/service_provider.dart';
 
@@ -321,7 +322,7 @@ class _ExistingSlots extends StatelessWidget {
           style: TextStyle(color: AppTheme.textSecondary));
     }
 
-    final grouped = <String, List<dynamic>>{};
+    final grouped = <String, List<TimeSlotModel>>{};
     for (final s in slots) {
       final key = DateFormat('EEEE dd MMM', 'fr_FR').format(s.date);
       grouped.putIfAbsent(key, () => []).add(s);
@@ -343,7 +344,7 @@ class _ExistingSlots extends StatelessWidget {
               spacing: 8,
               runSpacing: 6,
               children: e.value.map((s) {
-                final isAvail = s.isAvailable as bool;
+                final isAvail = s.isAvailable;
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
@@ -364,7 +365,7 @@ class _ExistingSlots extends StatelessWidget {
                           size: 12,
                           color: isAvail ? Colors.green : AppTheme.error),
                       const SizedBox(width: 4),
-                      Text(s.startTime as String,
+                      Text(s.startTime,
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

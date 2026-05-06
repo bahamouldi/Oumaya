@@ -21,7 +21,6 @@ class HomeClient extends StatefulWidget {
 
 class _HomeClientState extends State<HomeClient> {
   int _tabIndex = 0;
-  final _searchCtrl = TextEditingController();
 
   final _pages = const [_ServicesTab(), HistoryPage(), ProfilePage()];
 
@@ -35,12 +34,6 @@ class _HomeClientState extends State<HomeClient> {
         context.read<BookingProvider>().loadClientReservations(auth.currentUser!.id);
       }
     });
-  }
-
-  @override
-  void dispose() {
-    _searchCtrl.dispose();
-    super.dispose();
   }
 
   @override

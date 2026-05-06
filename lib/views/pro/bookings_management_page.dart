@@ -16,7 +16,6 @@ class BookingsManagementPage extends StatefulWidget {
 class _BookingsManagementPageState extends State<BookingsManagementPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
-  String _filter = 'all';
 
   @override
   void initState() {
